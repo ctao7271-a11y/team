@@ -1,0 +1,63 @@
+:root{--g:#1F3A34;--g2:#2E4C45;--c:#F4EFE6;--a:#FF6B4A;--mut:#93A9A2;--ink2:#5B716A;
+--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC","Segoe UI",Roboto,system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--g);color:var(--c);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.w{width:100%;max-width:960px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.sample{font-size:.72em;letter-spacing:.08em;color:var(--mut);margin-left:.6em;font-weight:400}
+
+/* nav: tiny, quiet, like the reference's top bar */
+nav{display:flex;justify-content:space-between;align-items:center;padding-top:clamp(20px,4vw,36px);font-size:12px;letter-spacing:.12em}
+nav b{font-weight:600;letter-spacing:.06em;font-size:13px}
+nav span a{margin-left:clamp(16px,4vw,32px);color:var(--mut);padding:6px 0;border-bottom:1px solid transparent}
+nav span a:hover{color:var(--c)}
+nav span a[aria-current]{color:var(--a)}
+
+/* hero: oversized grotesque title, lots of air */
+main{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.hero{padding:clamp(72px,16vh,170px) 0 clamp(40px,8vh,80px)}
+h1{font-size:clamp(30px,7vw,72px);line-height:1.16;font-weight:600;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--a);display:block}
+.lead{margin-top:clamp(20px,3vw,32px);max-width:30em;font-size:14px;line-height:1.9;color:var(--mut)}
+
+/* the light panel anchored at the bottom: echoes the reference's booking bar */
+.panel{background:var(--c);color:var(--g);border-radius:3px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px clamp(18px,3vw,32px);border-top:1px solid rgba(31,58,52,.12);font-size:15px;font-weight:600;transition:background .15s}
+.row:first-child{border-top:0}
+.row small{font-size:12px;font-weight:400;color:var(--ink2);letter-spacing:.04em;white-space:nowrap}
+a.row:hover{background:#ece6da}
+a.row:hover small{color:var(--a)}
+footer{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:28px 0 clamp(24px,5vw,44px);font-size:12px;letter-spacing:.08em;color:var(--mut)}
+footer a{color:var(--a);padding:6px 0}
+footer a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* team space */
+h2{font-size:clamp(30px,5vw,48px);line-height:1.15;font-weight:700;letter-spacing:-.02em;margin:clamp(56px,11vh,110px) 0 28px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px 24px;margin-bottom:28px;font-size:13px;letter-spacing:.08em}
+.tabs button{font:inherit;letter-spacing:inherit;background:none;border:0;border-bottom:2px solid transparent;color:var(--mut);padding:8px 0;cursor:pointer}
+.tabs button:hover{color:var(--c)}
+.tabs button[aria-selected=true]{color:var(--c);border-bottom-color:var(--a)}
+.post{display:flex;gap:12px;align-items:flex-end;border:1px solid var(--g2);border-radius:3px;padding:12px 14px;margin-bottom:12px}
+.post textarea{flex:1;min-width:0;resize:none;background:none;border:0;color:var(--c);font:inherit;font-size:15px;line-height:1.6;height:3.2em;outline:0}
+.post textarea::placeholder{color:var(--mut)}
+.post button{font:inherit;font-size:13px;font-weight:600;letter-spacing:.08em;background:var(--a);color:var(--g);border:0;border-radius:3px;padding:9px 18px;cursor:pointer}
+.post button:hover{filter:brightness(1.07)}
+.note{font-size:12px;color:var(--mut);margin-bottom:36px}
+.feed{list-style:none;padding-bottom:clamp(48px,10vh,100px)}
+.feed li{padding:22px 0;border-top:1px solid var(--g2)}
+.feed li[hidden]{display:none}
+.feed .m{font-size:12px;letter-spacing:.06em;color:var(--mut);margin-bottom:6px}
+.feed .m i{font-style:normal;color:var(--a);margin-right:10px;font-weight:600}
+.feed h3{font-size:17px;font-weight:600;line-height:1.5}
+.feed h3 a:hover{color:var(--a)}
+.empty{padding:22px 0;border-top:1px solid var(--g2);color:var(--mut);font-size:14px}
+
+@media (max-width:560px){
+ .row{padding:18px 16px}
+ .post{flex-direction:column;align-items:stretch}
+ .post button{align-self:flex-end}
+ footer{flex-direction:column;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
