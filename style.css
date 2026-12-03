@@ -44,11 +44,23 @@ h2{font-size:clamp(30px,5vw,48px);line-height:1.15;font-weight:700;letter-spacin
 .tabs button{font:inherit;letter-spacing:inherit;background:none;border:0;border-bottom:2px solid transparent;color:var(--mut);padding:8px 0;cursor:pointer}
 .tabs button:hover{color:var(--c)}
 .tabs button[aria-selected=true]{color:var(--c);border-bottom-color:var(--a)}
-.post{display:flex;gap:12px;align-items:flex-end;border:1px solid var(--g2);border-radius:3px;padding:12px 14px;margin-bottom:12px}
-.post textarea{flex:1;min-width:0;resize:none;background:none;border:0;color:var(--c);font:inherit;font-size:15px;line-height:1.6;height:3.2em;outline:0}
+.post{display:flex;flex-direction:column;gap:10px;border:1px solid var(--g2);border-radius:3px;padding:12px 14px;margin-bottom:12px}
+.post textarea{width:100%;min-width:0;resize:none;background:none;border:0;color:var(--c);font:inherit;font-size:15px;line-height:1.6;height:4.8em;outline:0}
 .post textarea::placeholder{color:var(--mut)}
 .post button{font:inherit;font-size:13px;font-weight:600;letter-spacing:.08em;background:var(--a);color:var(--g);border:0;border-radius:3px;padding:9px 18px;cursor:pointer}
 .post button:hover{filter:brightness(1.07)}
+.post button:disabled{opacity:.55;cursor:progress}
+.post-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.post-bar .sel{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);letter-spacing:.06em}
+.post-bar select{font:inherit;font-size:13px;color:var(--c);background:#183129;border:1px solid var(--g2);border-radius:3px;padding:6px 8px}
+.post-bar select:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.post-bar button{margin-left:auto}
+.status{font-size:12px;letter-spacing:.06em;color:var(--mut);margin-bottom:4px}
+.status::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;background:var(--mut);vertical-align:1px}
+.status.online::before{background:#9FD4C5;box-shadow:0 0 8px #9FD4C5}
+.status.offline::before{background:var(--a);box-shadow:0 0 8px var(--a)}
+.note.err{color:var(--a)}
+.feed .b{font-size:14px;line-height:1.7;color:var(--mut);margin-top:6px;white-space:pre-wrap;word-break:break-word}
 .note{font-size:12px;color:var(--mut);margin-bottom:36px}
 .feed{list-style:none;padding-bottom:clamp(48px,10vh,100px)}
 .feed li{padding:22px 0;border-top:1px solid var(--g2);transition:background .2s,box-shadow .2s}
@@ -65,10 +77,10 @@ h2{font-size:clamp(30px,5vw,48px);line-height:1.15;font-weight:700;letter-spacin
 /* space: graph left, feed right */
 .space-w{max-width:1240px;flex:1;display:flex;flex-direction:column;padding-bottom:clamp(24px,5vw,48px)}
 .workspace{display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1.05fr);gap:clamp(20px,3vw,40px);align-items:stretch;flex:1;margin-top:clamp(20px,4vh,36px);min-height:0}
-.graph-pane{position:sticky;top:16px;align-self:start;height:calc(100svh - 7.25rem);min-height:320px;border:1px solid var(--g2);border-radius:4px;overflow:hidden;background:#1A322C;display:flex;flex-direction:column}
+.graph-pane{position:sticky;top:16px;align-self:start;height:calc(100svh - 7.25rem);min-height:320px;border:1px solid rgba(159,212,197,.25);border-radius:4px;overflow:hidden;background:#10211C;box-shadow:0 0 0 1px rgba(255,107,74,.05),0 0 32px rgba(159,212,197,.07) inset;display:flex;flex-direction:column}
 .graph-pane canvas{flex:1;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
 .graph-pane canvas.is-grabbing{cursor:grabbing}
-.graph-hint{flex:none;font-size:11px;letter-spacing:.06em;color:var(--mut);padding:8px 12px 10px;border-top:1px solid var(--g2)}
+.graph-hint{flex:none;font-size:11px;letter-spacing:.06em;color:var(--mut);padding:8px 12px 10px;border-top:1px solid rgba(159,212,197,.18);background:#10211C}
 .feed-pane{min-width:0}
 .feed-pane h2{margin:4px 0 20px;font-size:clamp(28px,4vw,40px)}
 .feed-pane .note{margin-bottom:24px}
@@ -81,8 +93,6 @@ h2{font-size:clamp(30px,5vw,48px);line-height:1.15;font-weight:700;letter-spacin
 }
 @media (max-width:560px){
  .row{padding:18px 16px}
- .post{flex-direction:column;align-items:stretch}
- .post button{align-self:flex-end}
  footer{flex-direction:column;gap:4px}
  .graph-pane{height:240px}
 }
